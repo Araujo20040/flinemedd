@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>flinemed · Comida premium para gatos</title>
+  <meta name="description" content="flinemed: tienda de comida para gatos. Croquetas, húmedos y snacks balanceados, con envío rápido y ofertas ronroneantes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --card:#0b1224;        /* custom deep */
+      --muted:#94a3b8;       /* slate-400 */
+      --txt:#e2e8f0;         /* slate-200 */
+      --brand:#22d3ee;       /* cyan-400 */
+      --brand-2:#a78bfa;     /* violet-400 */
+      --accent:#34d399;      /* emerald-400 */
+      --danger:#fb7185;      /* rose-400 */
+      --shadow:0 10px 30px rgba(0,0,0,.5);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:linear-gradient(180deg,var(--bg),#060b16 55%, #060910);color:var(--txt)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(6,11,22,.75);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(148,163,184,.08)}
+    .navbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+    .logo{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:radial-gradient(120px 60px at 20% 20%,var(--brand),transparent 60%),radial-gradient(120px 60px at 80% 80%,var(--brand-2),transparent 60%);box-shadow:0 4px 20px rgba(167,139,250,.35),0 0 0 1px rgba(255,255,255,.06) inset}
+    nav{display:flex;gap:18px;align-items:center}
+    .nav-link{font-weight:600;color:var(--muted)}
+    .nav-link:hover{color:#cbd5e1}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:14px;padding:10px 16px;font-weight:700;cursor:pointer;transition:transform .06s ease, box-shadow .2s ease;box-shadow:0 6px 16px rgba(34,211,238,.18)}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b1020}
+    .btn-ghost{background:rgba(255,255,255,.04);color:#cbd5e1;border:1px solid rgba(148,163,184,.18)}
+
+    /* Hero */
+    .hero{position:relative;padding:72px 0 48px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+    .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0 0 14px}
+    .gradient{background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{color:var(--muted);font-size:18px;max-width:640px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(148,163,184,.14);border-radius:var(--radius);padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+    .cat-illus{width:82px;height:82px;border-radius:16px;background:radial-gradient(60px 40px at 30% 30%,var(--brand),transparent 60%),radial-gradient(60px 40px at 70% 70%,var(--brand-2),transparent 60%),linear-gradient(180deg,#0a1326,#050a18);box-shadow:var(--shadow);position:relative}
+    .cat-illus:before,.cat-illus:after{content:"";position:absolute;background:#e2e8f0;border-radius:50%}
+    .cat-illus:before{width:18px;height:18px;top:28px;left:18px}
+    .cat-illus:after{width:18px;height:18px;top:28px;right:18px}
+    .hero-badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .badge{padding:6px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.2);color:#cbd5e1;background:rgba(255,255,255,.03);font-weight:600;font-size:12px}
+
+    /* Sections */
+    section{padding:28px 0}
+    .section-title{font-size:26px;margin:4px 0 18px}
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+
+    /* Cards */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));border:1px solid rgba(148,163,184,.12);border-radius:var(--radius);overflow:hidden}
+    .card .media{height:170px;background:linear-gradient(120deg,rgba(34,211,238,.1),rgba(167,139,250,.1)),url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><text x="16" y="48" font-family="Verdana" font-size="16" fill="%23b5e9f2">flinemed</text></svg>') center/contain no-repeat}
+    .card .body{padding:14px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .price{font-weight:800;letter-spacing:.2px}
+    .small{font-size:12px;color:var(--muted)}
+
+    /* Product Grid */
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:10px 12px;color:#cbd5e1}
+    .search input{all:unset;flex:1}
+    .filter{display:flex;gap:8px;align-items:center}
+    select{background:rgba(255,255,255,.04);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;border-radius:12px;padding:10px}
+
+    /* Cart Drawer */
+    .drawer{position:fixed;inset:0;display:none}
+    .drawer.open{display:block}
+    .overlay{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+    .panel{position:absolute;right:0;top:0;height:100%;width:min(420px,100%);background:#0b1224;border-left:1px solid rgba(148,163,184,.2);box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .panel header{position:sticky;top:0;background:#0b1224;border-bottom:1px solid rgba(148,163,184,.15)}
+    .panel .content{flex:1;overflow:auto;padding:16px}
+    .cart-row{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(148,163,184,.15)}
+    .thumb{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(167,139,250,.18))}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(148,163,184,.25);background:transparent;color:#cbd5e1;cursor:pointer}
+    .totals{margin-top:12px;padding:12px;border:1px solid rgba(148,163,184,.18);border-radius:14px;background:rgba(255,255,255,.03)}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(148,163,184,.08);color:var(--muted)}
+    .foot{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 620px){
+      .grid-3{grid-template-columns:1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar" role="navigation" aria-label="Principal">
+      <a class="brand" href="#">
+        <span class="logo" aria-hidden="true"></span>
+        <span>flinemed</span>
+      </a>
+      <nav>
+        <a class="nav-link" href="#productos">Productos</a>
+        <a class="nav-link" href="#beneficios">Beneficios</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <button class="btn btn-ghost" id="btnCart" aria-label="Abrir carrito">🛒 <span id="cartCount" aria-live="polite">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Comida para gatos <span class="gradient">nutritiva, deliciosa</span> y sin drama</h1>
+          <p>
+            En flinemed creemos que la ciencia y el antojo pueden llevarse bien. Fórmulas completas, ingredientes reales y un
+            control de calidad digno de un gato exigente. Tu minino no lee etiquetas, pero su pelaje sí.
+          </p>
+          <div class="hero-badges" aria-label="Características destacadas">
+            <span class="badge">Sin colorantes</span>
+            <span class="badge">+ Taurina esencial</span>
+            <span class="badge">Vet-approved</span>
+            <span class="badge">Envío 24-48h</span>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#productos" class="btn btn-primary">Explorar productos</a>
+            <a href="#beneficios" class="btn btn-ghost">¿Por qué flinemed?</a>
+          </div>
+        </div>
+        <div>
+          <div class="hero-card" role="note" aria-label="Oferta destacada">
+            <div class="cat-illus" aria-hidden="true"></div>
+            <div>
+              <strong>Pack de bienvenida</strong>
+              <div class="small">Croquetas + húmedo + snacks. Si no ronronea, te devolvemos 💸.</div>
+            </div>
+            <button class="btn btn-primary" id="addWelcome">Añadir – S/ 59.90</button>
+          </div>
+          <div class="small" style="margin-top:10px;color:#9fb3ca">Tip del día: si tu gato te ignora, está funcionando correctamente.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <h2 class="section-title">Beneficios que se notan (y se escuchan en el ronroneo)</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="media" aria-hidden="true"></div>
+            <div class="body">
+              <h3>Recetas balanceadas</h3>
+              <p class="small">Proteínas de alta calidad, aminoácidos esenciales y fibra justa. Porque el equilibrio no es solo para yoguis.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="media" aria-hidden="true"></div>
+            <div class="body">
+              <h3>Ingredientes reales</h3>
+              <p class="small">Pollo, salmón, pavo. Nada de cuentos: aquí manda el contenido, no el envoltorio.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="media" aria-hidden="true"></div>
+            <div class="body">
+              <h3>Transparencia total</h3>
+              <p class="small">Tabla nutricional clara y sin jeroglíficos. Si no lo podemos explicar, no lo vendemos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="container">
+        <div class="toolbar">
+          <div class="search" role="search">
+            🔎 <input id="searchInput" placeholder="Buscar: salmón, pollo, adulto…" aria-label="Buscar productos" />
+          </div>
+          <div class="filter">
+            <label for="sort" class="small">Ordenar</label>
+            <select id="sort" aria-label="Ordenar productos">
+              <option value="pop">Populares</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-3" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <details class="card" style="padding:12px 16px">
+          <summary><strong>¿Hacen envíos a todo el país?</strong></summary>
+          <p class="small">Sí. 24-48h en ciudades principales, 72-96h a otras zonas. Envío gratis desde S/ 149.</p>
+        </details>
+        <details class="card" style="padding:12px 16px;margin-top:10px">
+          <summary><strong>¿Qué pasa si a mi gato no le gusta?</strong></summary>
+          <p class="small">Garantía de ronroneo: si no le convence, te devolvemos el dinero sin maullar mucho.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer" id="drawer" aria-hidden="true" aria-label="Carrito">
+    <div class="overlay" id="overlay" tabindex="-1" aria-hidden="true"></div>
+    <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header>
+        <div class="container" style="padding:14px;display:flex;align-items:center;justify-content:space-between">
+          <strong id="cartTitle">Tu carrito</strong>
+          <button class="btn btn-ghost" id="closeCart">Cerrar</button>
+        </div>
+      </header>
+      <div class="content">
+        <div id="cartList"></div>
+        <div class="totals">
+          <div style="display:flex;justify-content:space-between"><span>Subtotal</span> <strong id="subTotal">S/ 0.00</strong></div>
+          <div style="display:flex;justify-content:space-between"><span>Envío</span> <span id="shipping">S/ 12.00</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Total</span> <strong id="grandTotal">S/ 12.00</strong></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:10px" id="checkout">Finalizar compra</button>
+          <div class="small" style="margin-top:8px">Pago seguro. No guardamos tus datos de tarjeta, ni tus secretos felinos.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand"><span class="logo" aria-hidden="true"></span><span>flinemed</span></div>
+        <div class="small">© <span id="year"></span> flinemed. Hecho con amor y pelitos en la ropa.</div>
+      </div>
+      <div class="small">Contacto: hola@flinemed.example · Política de privacidad</div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Data ---
+    const PRODUCTS = [
+      {id:1, name:'Croquetas Adulto Pollo 2kg', tag:'adulto pollo seco', price:49.90, popular:true},
+      {id:2, name:'Croquetas Gatito Salmón 1kg', tag:'gatito salmon seco', price:39.90, popular:true},
+      {id:3, name:'Lata Húmeda Atún 85g', tag:'humedo atun lata', price:6.90, popular:false},
+      {id:4, name:'Lata Húmeda Pollo 85g', tag:'humedo pollo lata', price:6.50, popular:false},
+      {id:5, name:'Snack Liofilizado Salmón 50g', tag:'snack salmon premio', price:22.90, popular:true},
+      {id:6, name:'Arena Aglomerante 5kg', tag:'arena higiene', price:28.90, popular:false},
+      {id:7, name:'Croquetas Indoor Pavo 2kg', tag:'adulto pavo seco', price:54.90, popular:true},
+      {id:8, name:'Snack Dentales 70g', tag:'snack dental cuidado', price:19.90, popular:false},
+      {id:9, name:'Húmedo Gourmet Mix 6x85g', tag:'humedo mix pack', price:34.90, popular:true}
+    ];
+
+    // --- State ---
+    const state = {
+      q:'', sort:'pop', cart: new Map(),
+    };
+
+    // --- Helpers ---
+    const fmt = n => `S/ ${n.toFixed(2)}`;
+
+    function match(p){
+      const q = state.q.toLowerCase().trim();
+      if(!q) return true;
+      return (p.name+" "+p.tag).toLowerCase().includes(q);
+    }
+
+    function sortProducts(list){
+      switch(state.sort){
+        case 'price-asc': return list.sort((a,b)=>a.price-b.price);
+        case 'price-desc': return list.sort((a,b)=>b.price-a.price);
+        default: return list.sort((a,b)=> (b.popular - a.popular) || a.name.localeCompare(b.name));
+      }
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML='';
+      const items = sortProducts(PRODUCTS.filter(match));
+      for (const p of items){
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="media" role="img" aria-label="${p.name}"></div>
+          <div class="body">
+            <h3>${p.name}</h3>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span class="price">${fmt(p.price)}</span>
+              <button class="btn btn-primary" data-id="${p.id}">Añadir</button>
+            </div>
+            <div class="small" style="margin-top:6px">${p.tag}</div>
+          </div>`;
+        el.querySelector('button').addEventListener('click',()=> addToCart(p.id));
+        grid.appendChild(el);
+      }
+      if(items.length===0){
+        const empty = document.createElement('div');
+        empty.className='small';
+        empty.textContent='No encontramos nada con esa búsqueda. Prueba "salmón" o "adulto".';
+        grid.appendChild(empty);
+      }
+    }
+
+    function addToCart(id, qty=1){
+      const p = PRODUCTS.find(x=>x.id===id);
+      const has = state.cart.get(id) || { ...p, qty:0 };
+      has.qty += qty;
+      state.cart.set(id, has);
+      renderCart();
+    }
+
+    function changeQty(id, delta){
+      const item = state.cart.get(id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0){ state.cart.delete(id); }
+      renderCart();
+    }
+
+    function removeFromCart(id){ state.cart.delete(id); renderCart(); }
+
+    function renderCart(){
+      const list = document.getElementById('cartList');
+      const count = [...state.cart.values()].reduce((a,b)=>a+b.qty,0);
+      document.getElementById('cartCount').textContent = count;
+      list.innerHTML='';
+
+      let subtotal = 0;
+      for(const item of state.cart.values()){
+        subtotal += item.price * item.qty;
+        const row = document.createElement('div');
+        row.className='cart-row';
+        row.innerHTML = `
+          <div class="thumb" aria-hidden="true"></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong>${item.name}</strong>
+              <button class="btn btn-ghost" aria-label="Eliminar" title="Eliminar">✖</button>
+            </div>
+            <div class="small" style="margin-top:4px">${fmt(item.price)}</div>
+            <div class="qty" style="margin-top:6px">
+              <button aria-label="Menos">–</button>
+              <span aria-live="polite">${item.qty}</span>
+              <button aria-label="Más">+</button>
+            </div>
+          </div>
+          <div><strong>${fmt(item.price*item.qty)}</strong></div>`;
+        const [btnDel, btnMinus, btnPlus] = [
+          row.querySelector('button[title="Eliminar"]'),
+          row.querySelectorAll('.qty button')[0],
+          row.querySelectorAll('.qty button')[1]
+        ];
+        btnDel.addEventListener('click',()=>removeFromCart(item.id));
+        btnMinus.addEventListener('click',()=>changeQty(item.id,-1));
+        btnPlus.addEventListener('click',()=>changeQty(item.id,1));
+        list.appendChild(row);
+      }
+      const shipping = state.cart.size ? 12 : 0;
+      document.getElementById('subTotal').textContent = fmt(subtotal);
+      document.getElementById('shipping').textContent = fmt(shipping);
+      document.getElementById('grandTotal').textContent = fmt(subtotal + shipping);
+    }
+
+    // --- UI events ---
+    document.getElementById('btnCart').addEventListener('click',()=> toggleDrawer(true));
+    document.getElementById('closeCart').addEventListener('click',()=> toggleDrawer(false));
+    document.getElementById('overlay').addEventListener('click',()=> toggleDrawer(false));
+    document.getElementById('checkout').addEventListener('click',()=>{
+      if(!state.cart.size){ alert('Tu carrito está vacío. Tu gato está intrigado.'); return; }
+      alert('¡Gracias por tu compra! (Demo)');
+    });
+    document.getElementById('addWelcome').addEventListener('click',()=>{
+      addToCart(9); // Pack Mix como ejemplo
+      toggleDrawer(true);
+    })
+
+    function toggleDrawer(open){
+      const d = document.getElementById('drawer');
+      d.classList.toggle('open', open);
+      d.setAttribute('aria-hidden', String(!open));
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e=>{ state.q = e.target.value; renderProducts(); });
+    document.getElementById('sort').addEventListener('change', e=>{ state.sort = e.target.value; renderProducts(); });
+
+    // --- Init ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
